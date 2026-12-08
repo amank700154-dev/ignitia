@@ -36,7 +36,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 
 /* Top bar */
-.logo { position: absolute; top: 30px; left: 36px; font-size: 40px; font-weight: 900; font-style: italic; }
+.logo { position: absolute; top: 24px; left: 36px; display: flex; align-items: center; z-index: 5; }\n.logo img { display: block; width: auto; height: 58px; max-width: 150px; object-fit: contain; background: #fff; padding: 4px 8px; border-radius: 6px; }
 .topnav {
   position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
   display: flex; gap: 60px; padding: 24px 70px;
@@ -274,7 +274,7 @@ img.icon[hidden] { display: none; }
     <path fill="#0c0710" d="M0 300V200L90 180L190 250L360 220L500 280L690 240L820 260L930 180L1000 210V300Z"/>
   </svg>
 
-  <a class="logo" href="#home">IG</a>
+  <a class="logo" href="#home" aria-label="IGNITIA 2027 home"><img src="https://www.psit.ac.in/assets/webp/PSIT_Logo_03.png" alt="PSIT Kanpur"></a>
 
   <nav class="topnav">
     <a href="#">ACCOMMODATION</a>
