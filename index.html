@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ignitia 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@900&family=Yatra+One&family=Grenze+Gotisch:wght@800&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. CHANGE COLORS, FONTS AND BACKGROUND HERE ===== */
+:root {
+  --bg-image: none;                 /* e.g. url("background.jpg") */
+  --bg-fallback: linear-gradient(135deg, #1b1830 0%, #5a3045 50%, #c9874a 100%);
+  --text: #ffffff;
+  --accent: #ffd84d;
+  --panel: rgba(20, 18, 35, 0.6);
+  --border: rgba(255, 255, 255, 0.14);
+  --button: #ee5f52;
+  --body-font: system-ui, sans-serif;
+  --title-font: Georgia, serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body-font); color: var(--text); background: #1b1830; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ===== 2. HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg-image) center / cover no-repeat, var(--bg-fallback);
+  display: grid;
+  place-items: center;
+  padding: 120px 140px;
+}
+
+/* Top bar */
+.logo { position: absolute; top: 30px; left: 36px; font-size: 40px; font-weight: 900; font-style: italic; }
+.topnav {
+  position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 60px; padding: 24px 70px;
+  background: var(--panel);
+  border-bottom: 5px solid #bbb;
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+  font-weight: 700; letter-spacing: 2px; font-size: 14px; white-space: nowrap;
+}
+.topnav a { position: relative; }
+.topnav a:hover { color: var(--accent); }
+.badge { position: absolute; bottom: 100%; left: 0; font-size: 10px; color: var(--accent); }
+.pass {
+  position: absolute; top: 30px; right: 36px;
+  padding: 18px 30px; border-radius: 10px;
+  background: var(--panel); border: 1px solid var(--border);
+  font-size: 13px; font-weight: 700; letter-spacing: 1px;
+}
+
+/* Side panels */
+.side {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 26px;
+  padding: 28px 12px; width: 100px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+  backdrop-filter: blur(8px);
+}
+.side-left { left: 24px; }
+.side-right { right: 24px; width: 90px; gap: 14px; }
+.side a { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; text-align: center; }
+.side a:hover { color: var(--accent); }
+.side a::after { content: ""; width: 0; height: 2px; background: var(--accent); transition: width .25s; }
+.side a:hover::after, .side a:focus-visible::after { width: 100%; }
+.side a { align-self: stretch; }
+.icon { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Center content */
+.center { text-align: center; font-family: var(--title-font); }
+.sponsor { font-size: 28px; font-weight: 700; }
+.presents { font-size: 20px; margin-top: 8px; }
+.title { font-size: clamp(48px, 10vw, 140px); line-height: 1.1; text-shadow: 0 6px 20px rgba(0,0,0,.5); }
+.meta { display: flex; justify-content: center; gap: 80px; font-size: 22px; flex-wrap: wrap; }
+.tagline { font-size: 22px; margin-top: 10px; }
+.theme { font-size: 22px; margin-top: 12px; font-style: italic; letter-spacing: 3px; }
+
+/* Optional side picture (character, mascot, product) */
+.art { position: absolute; right: 130px; bottom: 0; max-height: 60vh; max-width: 25vw; pointer-events: none; }
+
+/* Scroll hint and help button */
+.scroll { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); text-align: center; font-size: 12px; letter-spacing: 3px; }
+.scroll::after { content: ""; display: block; width: 2px; height: 50px; margin: 10px auto 0; background: var(--text); }
+.help { position: absolute; right: 36px; bottom: 30px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; }
+.help span { width: 70px; height: 70px; border-radius: 50%; background: var(--button); display: grid; place-items: center; font-size: 30px; }
+
+.about { min-height: 60vh; padding: 80px 24px; text-align: center; }
+.about p { max-width: 60ch; margin: 20px auto; line-height: 1.7; }
+
+/* Menu on one side, social media on the other.
+   Default: menu left, media right. To swap: <body class="swap-bars"> */
+@media (min-width: 1001px) {
+  .swap-bars .side-left { left: auto; right: 24px; }
+  .swap-bars .side-right { right: auto; left: 24px; }
+}
+
+/* Top menu style */
+.topnav {
+  gap: 8px; padding: 10px; align-items: center;
+  clip-path: none; border: 1px solid var(--border); border-bottom: 3px solid var(--accent);
+  border-radius: 14px 14px 28px 28px; backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.topnav a { padding: 14px 24px; border-radius: 10px 10px 20px 20px; transition: background .25s, color .25s, transform .25s; }
+.topnav a:hover, .topnav a:focus-visible { background: var(--accent); color: #1b1830; transform: translateY(3px); }
+.topnav .badge {
+  bottom: auto; top: -17px; left: 50%; transform: translateX(-50%);
+  padding: 3px 9px; border-radius: 20px; background: var(--button); color: #fff;
+}
+
+/* Side bars style (matches the top menu) */
+.side { gap: 8px; padding: 14px 8px; border-radius: 28px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.side-left { border-left: 3px solid var(--accent); }
+.side-right { gap: 6px; border-right: 3px solid var(--accent); }
+.swap-bars .side-left { border-left-width: 1px; border-right: 3px solid var(--accent); }
+.swap-bars .side-right { border-right-width: 1px; border-left: 3px solid var(--accent); }
+.side a { padding: 8px 4px 6px; gap: 4px; border-radius: 14px; transition: background .25s, color .25s, transform .25s; }
+.side a:hover, .side a:focus-visible { background: rgba(255,255,255,.12); transform: scale(1.06); }
+
+/* Moving background */
+.hero { isolation: isolate; overflow: hidden; }
+.hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero::before { background: var(--bg-image) center / cover no-repeat, var(--bg-fallback); animation: zoom 20s ease-in-out infinite alternate; }
+.hero::after {
+  inset: -25%;
+  background:
+    radial-gradient(circle at 30% 35%, rgba(255,216,77,.35), transparent 25%),
+    radial-gradient(circle at 70% 60%, rgba(238,95,82,.4), transparent 28%),
+    radial-gradient(circle at 45% 75%, rgba(90,120,255,.35), transparent 25%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+@keyframes zoom { to { transform: scale(1.15); } }
+@keyframes drift { from { transform: translate(-8%, -5%); } to { transform: translate(8%, 6%) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .hero::before, .hero::after { animation: none; } }
+
+/* Background video */
+.bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; filter: brightness(.65); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .bg-video { display: none; } }
+
+/* Ignitia title: fire gradient */
+.title { font-family: "Cinzel Decorative", var(--title-font); font-size: clamp(36px, 7vw, 110px); text-shadow: none; filter: drop-shadow(0 0 18px rgba(255,100,30,.7)) drop-shadow(0 4px 4px #000); animation: ember 2.5s ease-in-out infinite alternate; margin: 12px 0; }
+.title, .title span { background: linear-gradient(180deg, #fff6c2 15%, #ffb32c 50%, #e5361b 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.title span { display: block; font-size: .55em; letter-spacing: .2em; }
+@keyframes ember { to { filter: drop-shadow(0 0 32px rgba(255,130,30,.95)) drop-shadow(0 4px 4px #000); } }
+@media (prefers-reduced-motion: reduce) { .title { animation: none; } }
+
+/* Main part */
+.center { padding: 30px 20px; background: radial-gradient(closest-side, rgba(10,6,20,.65), transparent); text-shadow: 0 2px 8px #000; animation: rise 1s ease-out both; }
+.sponsor { display: inline-block; font-size: 20px; padding: 8px 24px; border: 1px solid var(--border); border-radius: 30px; background: var(--panel); }
+.presents { margin-top: 16px; letter-spacing: 4px; }
+.title, .title span { text-shadow: none; }
+.meta { gap: 14px; margin: 14px 0; font-size: 18px; }
+.meta span { padding: 10px 22px; border: 1px solid rgba(255,179,44,.7); border-radius: 30px; background: var(--panel); }
+.tagline { font-size: 24px; }
+.theme { display: flex; align-items: center; justify-content: center; gap: 14px; color: #ffd98a; }
+.theme::before, .theme::after { content: ""; width: 60px; height: 1px; background: currentColor; }
+.cta { display: inline-block; margin-top: 26px; padding: 15px 38px; border-radius: 40px; background: linear-gradient(90deg, #ffb32c, #e5361b); font: 700 16px var(--body-font); text-shadow: none; box-shadow: 0 0 24px rgba(255,100,30,.6); transition: transform .25s, box-shadow .25s; }
+.cta:hover { transform: translateY(-3px); box-shadow: 0 0 38px rgba(255,130,30,.95); }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+@media (prefers-reduced-motion: reduce) { .center { animation: none; } }
+
+/* Dark fantasy landscape and warm light */
+.land { position: absolute; left: 0; bottom: 0; width: 100%; height: 38%; z-index: -1; pointer-events: none; }
+.bg-video { filter: brightness(.55) sepia(.3) saturate(1.3); }
+.emblem { display: block; width: 70px; margin: 6px auto -8px; filter: drop-shadow(0 0 14px #ffae42); }
+/* Silver and gold lettering */
+.title, .title span { background-image: linear-gradient(180deg, #fff 8%, #b9c3d3 35%, #5d6678 49%, #fff0b0 54%, #e0a93a 75%, #8a5a16 95%); }
+.title { text-transform: uppercase; filter: drop-shadow(0 2px 0 #4a2c08) drop-shadow(0 0 18px rgba(255,170,60,.6)); animation: none; }
+.tracks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; list-style: none; font-size: 20px; letter-spacing: 2px; color: #ffe2a3; }
+.tracks li + li::before { content: "✦"; margin-right: 28px; color: #cfd6e3; }
+@media (max-width: 600px) { .tracks li + li::before { display: none; } }
+
+/* Gold flame logo, Indian-script style */
+.brand { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 20px 0; font: 400 clamp(52px, 8vw, 120px)/1 "Yatra One", serif; color: #ffc83d; text-shadow: none; filter: drop-shadow(0 0 14px rgba(255,170,40,.5)) drop-shadow(0 3px 3px #000); }
+.brand svg { width: .8em; height: 1.2em; }
+.word { display: flex; flex-direction: column; align-items: flex-end; }
+.word b { font-weight: 400; background: linear-gradient(#ffc83d, #ffc83d) 0 .22em / 100% .07em no-repeat; }
+.word small { font-size: .3em; letter-spacing: .15em; }
+
+/* Cool shimmer on "ignitia" */
+.word b { position: relative; padding: .08em .04em; background: linear-gradient(110deg, #ff7a18 0%, #ffc83d 30%, #fffbe0 45%, #ffc83d 60%, #ff7a18 100%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 3.5s linear infinite; }
+.word b::after { content: ""; position: absolute; left: 0; right: 0; top: .3em; height: .06em; border-radius: 1em; background: #ffc83d; }
+.brand { animation: flare 2s ease-in-out infinite alternate; }
+@keyframes shine { to { background-position: -250% 0; } }
+@keyframes flare { to { filter: drop-shadow(0 0 30px rgba(255,120,20,.9)) drop-shadow(0 3px 3px #000); } }
+@media (prefers-reduced-motion: reduce) { .brand, .word b { animation: none; } }
+
+/* Golden fantasy lettering */
+.gold { font: 800 clamp(72px, 13vw, 190px)/1.05 "Grenze Gotisch", serif; text-shadow: none; filter: drop-shadow(0 2px 0 #6b4308) drop-shadow(0 5px 0 #2e1b02) drop-shadow(0 0 24px rgba(255,190,60,.55)); }
+.gold span { display: inline-block; padding: 0 .08em; background: linear-gradient(175deg, #fff8cf 15%, #f2c14e 38%, #8c5a0c 52%, #ffe28a 60%, #c48a1e 78%, #6e4406 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gold-sub, .gold-theme { font-family: "Cormorant Garamond", var(--title-font); color: #f6dfa0; letter-spacing: 3px; }
+.gold-sub { font-size: 25px; }
+.gold-theme { font-size: 20px; margin: 8px 0 14px; text-transform: uppercase; }
+
+/* Cleaner Ignitia title */
+.gold { font: 900 clamp(46px, 8vw, 118px)/1.2 "Cinzel Decorative", serif; letter-spacing: .03em; margin: 14px 0 4px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.85)) drop-shadow(0 0 20px rgba(255,185,50,.35)); }
+.gold span { background-image: linear-gradient(180deg, #fff4c4 20%, #ffd25e 50%, #d99a24 72%, #ffe08a 92%); }
+
+/* Gold framed cards */
+.about.cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px; min-height: 100vh; background: linear-gradient(#1b1030, #6b3a45 60%, #1b1030); }
+.card { --cut: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px); display: flex; width: min(320px, 100%); min-height: 440px; padding: 12px; clip-path: var(--cut); background: linear-gradient(135deg, #fff0a8, #d99a24 30%, #7a4d0a 50%, #ffd45c 75%, #a96f12); transition: transform .3s; }
+.card.main { width: min(350px, 100%); min-height: 500px; }
+.card:hover { transform: translateY(-8px); }
+.card > div { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 26px 20px; clip-path: var(--cut); background: rgba(18,14,22,.96); border: 2px solid #4fb8c4; }
+.card h2 { color: #ffd84d; }
+.card p { margin: 16px 0; }
+.card .cta { margin-top: 8px; border: 0; color: #1b1030; background: linear-gradient(90deg, #ffe066, #f2ae2e); cursor: pointer; }
+.tiles { display: flex; gap: 14px; }
+.tile { display: flex; align-items: flex-end; justify-content: center; width: 115px; height: 145px; padding: 10px 4px; border-radius: 14px; background: linear-gradient(#e9c46a, #3a2610) center / cover; color: #ffe066; font-weight: 700; font-size: 14px; }
+
+/* About section video with fade transition */
+.about.cards { position: relative; isolation: isolate; overflow: hidden; }
+.about-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; pointer-events: none; filter: brightness(.6); opacity: 0; transform: scale(1.15); transition: opacity 1.5s ease, transform 1.5s ease; }
+.about-video.show { opacity: 1; transform: scale(1); }
+.about.cards .card { opacity: 0; translate: 0 50px; transition: opacity .8s .4s, translate .8s .4s, transform .3s; }
+.about.cards.seen .card { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .about-video, .about.cards .card { transition: none; } }
+
+/* See-through About cards */
+.about.cards .card { background: none; padding: 0; clip-path: none; border: 2px solid #f2c14e; border-radius: 24px; box-shadow: 0 0 18px rgba(242,193,78,.35); }
+.about.cards .card > div { clip-path: none; border: 0; border-radius: 22px; background: rgba(10,6,20,.25); text-shadow: 0 1px 6px #000; }
+.about.cards .card .cta { text-shadow: none; }
+.about-video { filter: brightness(.9); }
+
+/* ===== 3. TABLET AND MOBILE ===== */
+@media (max-width: 1000px) {
+  .hero { display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 24px 16px; }
+  .logo, .topnav, .pass, .side, .help, .scroll { position: static; transform: none; }
+  .logo { order: -3; }
+  .topnav { order: -2; flex-wrap: wrap; justify-content: center; gap: 24px; padding: 20px 30px; clip-path: none; }
+  .pass { order: -1; }
+  .side, .side-right { flex-direction: row; flex-wrap: wrap; justify-content: center; width: auto; padding: 14px; }
+  .art, .scroll { display: none; }
+}
+img.icon { object-fit: contain; }
+img.icon[hidden] { display: none; }
+.design { display: block; margin: 20px auto; width: auto; max-width: min(560px, 100%); max-height: 40vh; }
+.design[hidden] { display: none; }
+#events { margin: auto; width: min(420px, 90vw); max-height: 80vh; padding: 28px; color: var(--text); background: rgba(20,14,30,.95); border: 1px solid #f2c14e; border-radius: 20px; box-shadow: 0 0 40px rgba(242,193,78,.35); }
+#events::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
+#events h2 { color: #f2c14e; margin-bottom: 12px; }
+#events button { float: right; background: none; border: 0; color: var(--text); font-size: 28px; cursor: pointer; }
+#events summary { padding: 12px 0; font-size: 19px; cursor: pointer; border-bottom: 1px solid var(--border); }
+#events ul { list-style: none; }
+#events li { padding: 8px 18px; color: #f6dfa0; }
+#events li { display: flex; justify-content: space-between; align-items: center; }
+#events .join { float: none; font-size: 14px; padding: 6px 14px; border-radius: 20px; background: #f2c14e; color: #1b1030; font-weight: 700; }
+#pay { margin: auto; width: min(340px, 90vw); padding: 24px; text-align: center; color: #fff; background: #140e1e; border: 1px solid #f2c14e; border-radius: 20px; }
+#pay::backdrop { background: rgba(0,0,0,.7); }
+#qr { width: 220px; margin: 16px auto; padding: 10px; background: #fff; }
+#qr[hidden], #pay-link[hidden] { display: none; }
+#pay { max-height: 90vh; }
+#join-form input { width: 100%; margin-top: 10px; padding: 11px; border-radius: 8px; border: 1px solid #f2c14e; background: #fff; color: #111; }
+#join-form button { border: 0; color: #fff; cursor: pointer; }
+#done { margin: auto; width: min(340px, 90vw); padding: 24px; text-align: center; color: #fff; background: #140e1e; border: 1px solid #f2c14e; border-radius: 20px; }
+#done::backdrop { background: rgba(0,0,0,.7); }
+</style>
+</head>
+<body>
+
+<!-- ===== EDIT YOUR TEXT AND LINKS BELOW ===== -->
+<header class="hero" id="home">
+
+  <!-- Put your video file next to this page and name it background.mp4 -->
+  <video class="bg-video" src="background2.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <svg class="land" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#2a1420" opacity=".7" d="M0 300V170L110 90L200 180L330 120L470 230L640 150L760 200L880 70L1000 160V300Z"/>
+    <path fill="#0c0710" d="M0 300V200L90 180L190 250L360 220L500 280L690 240L820 260L930 180L1000 210V300Z"/>
+  </svg>
+
+  <a class="logo" href="#home">IG</a>
+
+  <nav class="topnav">
+    <a href="#">ACCOMMODATION</a>
+    <a href="#"><small class="badge">LAST 300 SEATS!</small>WORKSHOPS</a>
+    <a href="#">COMPETITIONS</a>
+  </nav>
+
+  <a class="pass" href="#">GET ENTRY PASS</a>
+
+  <nav class="side side-left">
+    <a href="#home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h5v-6h4v6h5V10"/></svg>Home</a>
+    <a href="#events" onclick="document.getElementById('events').togglePopover(); return false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/></svg>Events</a>
+    <a href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 6-9 11-9-11zM3 10h18"/></svg>Sponsors</a>
+    <a href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1.500 3 3 4.500 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z"/></svg>Contact Us</a>
+    <a href="#about"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-9 14-9 14 0M16 4c5 1 5 7 0 8M18 15c3 1 4 3 4 6"/></svg>About Us</a>
+    <a href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h11l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Store</a>
+  </nav>
+
+  <main class="center">
+    <!-- To use the official college logo: <img src="psit-logo.png" alt="PSIT" height="60"> -->
+    <div class="sponsor">PSIT Kanpur</div>
+    <p class="presents">presents</p>
+    <!-- YOUR DESIGN: save any picture as logo.png next to this page -->
+    <img class="design" src="logo.png" alt="Ignitia" hidden onload="this.hidden = false; this.nextElementSibling.remove()">
+    <h1 class="gold"><span>Ignitia</span></h1>
+    <p class="gold-sub">A Technology &amp; Culture Festival</p>
+    <p class="gold-theme">✦ Rise of the Golden Flame ✦</p>
+    <ul class="tracks"><li>Technology</li><li>Culture</li><li>Gaming</li><li>Music</li></ul>
+    <div class="meta"><span>10–12 January</span><span>1st Edition</span></div>
+    <a class="cta" href="#about">Explore the fest</a>
+  </main>
+
+  <!-- Remove the comment marks to show your own picture:
+  <img class="art" src="character.png" alt="">
+  -->
+
+  <nav class="side side-right">
+    <a href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><img class="icon" src="instagram.png" alt="" hidden onload="this.previousElementSibling.remove(); this.hidden = false">Insta</a>
+    <a href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>X</a>
+    <a href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg>LinkedIn</a>
+    <a href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg><img class="icon" src="facebook.png" alt="" hidden onload="this.previousElementSibling.remove(); this.hidden = false">Facebook</a>
+    <a href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4"/></svg><img class="icon" src="youtube.png" alt="" hidden onload="this.previousElementSibling.remove(); this.hidden = false">YouTube</a>
+    <a href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H10l-5 4v-4H3zM7 9h10M7 13h6"/></svg><img class="icon" src="whatsapp.png" alt="" hidden onload="this.previousElementSibling.remove(); this.hidden = false">WhatsApp</a>
+  </nav>
+
+  <a class="scroll" href="#about">SCROLL</a>
+
+  <a class="help" href="#">Have a question?<span>?</span></a>
+</header>
+
+<section class="about cards" id="about">
+  <video class="about-video" src="background3.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <article class="card"><div>
+    <h2>CA Program</h2>
+    <p>Become a College Ambassador for Ignitia. Represent the fest at your college and earn perks and certificates.</p>
+    <a class="cta" href="#">Join now</a>
+  </div></article>
+  <article class="card main"><div>
+    <h2>About Ignitia</h2>
+    <p>Welcome to Ignitia 2027, the PSIT Kanpur festival of technology, culture, gaming and music.</p>
+    <!-- For pictures add style="background-image:url('workshop.jpg')" to a tile -->
+    <span class="tiles"><a class="tile" href="#">Workshops</a><a class="tile" href="#">Competitions</a></span>
+  </div></article>
+  <article class="card"><div>
+    <h2>More Events</h2>
+    <p>Discover more events and highlights. New details are coming soon.</p>
+    <button class="cta" popovertarget="events">View events</button>
+  </div></article>
+</section>
+
+<!-- EVENTS LIST: edit the names below -->
+<div id="events" popover>
+  <button popovertarget="events" popovertargetaction="hide" aria-label="Close">×</button>
+  <h2>Events</h2>
+  <details open><summary>Technical</summary><ul><li>Hackathon</li><li>Coding contest</li><li>Robo race</li></ul></details>
+  <details><summary>Cultural</summary><ul><li>Dance</li><li>Drama</li><li>Fashion show</li></ul></details>
+  <details><summary>Gaming</summary><ul><li>BGMI</li><li>Valorant</li><li>Chess</li></ul></details>
+  <details><summary>Music</summary><ul><li>Solo singing</li><li>Battle of bands</li></ul></details>
+</div>
+
+<div id="pay" popover>
+  <h2 id="pay-title"></h2>
+  <div id="qr"></div>
+  <p id="pay-note">Scan with any UPI app, or on your phone tap below.</p>
+  <a id="pay-link" class="cta">Pay with UPI app</a>
+  <form id="join-form">
+    <input name="person" placeholder="Your name" required>
+    <input name="upi" placeholder="Your UPI ID (name@bank)" pattern="[\w.\-]+@[A-Za-z]+" required>
+    <input name="utr" placeholder="12-digit UPI reference (UTR)" pattern="[0-9]{12}" inputmode="numeric" required>
+    <button class="cta">Submit registration</button>
+  </form>
+</div>
+
+<div id="done" popover>
+  <h2>Registration details ready</h2>
+  <p id="done-text"></p>
+  <a id="send" class="cta" target="_blank" rel="noopener">Send to organiser on WhatsApp</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// CHANGE THESE THREE
+const UPI_ID = "6204777145@ybl";
+const PAYEE = "Ignitia 2027";
+const DEFAULT_FEE = 100;   // or set per event: <li data-fee="250">
+
+document.querySelectorAll("#events li").forEach(li => {
+  const name = li.textContent;
+  const fee = li.dataset.fee || DEFAULT_FEE;
+  const button = document.createElement("button");
+  button.className = "join";
+  button.textContent = "Join ₹" + fee;
+  button.onclick = () => openPay(name, fee);
+  li.append(button);
+});
+
+// Organiser's WhatsApp with country code, e.g. "91XXXXXXXXXX" (empty = participant picks the chat)
+const ORGANISER_WHATSAPP = "";
+let current = "";
+const joinForm = document.getElementById("join-form");
+joinForm.onsubmit = e => {
+  e.preventDefault();
+  const d = new FormData(joinForm);
+  const message = "Event: " + current + "\nName: " + d.get("person") + "\nUPI ID: " + d.get("upi") + "\nUTR: " + d.get("utr");
+  document.getElementById("done-text").textContent = "Send these details for " + current + ". You are joined only after the organiser verifies your payment.";
+  document.getElementById("send").href = "https://wa.me/" + ORGANISER_WHATSAPP + "?text=" + encodeURIComponent(message);
+  document.getElementById("done").showPopover();
+};
+
+function openPay(name, fee) {
+  current = name + " (₹" + fee + ")";
+  joinForm.reset();
+  const ready = UPI_ID !== "yourname@bank";
+  const url = "upi://pay?pa=" + encodeURIComponent(UPI_ID) + "&pn=" + encodeURIComponent(PAYEE) +
+              "&am=" + fee + "&cu=INR&tn=" + encodeURIComponent(name);
+  const qr = document.getElementById("qr");
+  const link = document.getElementById("pay-link");
+  qr.innerHTML = "";
+  document.getElementById("pay-title").textContent = name + ": ₹" + fee;
+  qr.hidden = link.hidden = !ready;
+  if (!ready) document.getElementById("pay-note").textContent = "Payments are not set up yet.";
+  else {
+    link.href = url;
+    if (window.QRCode) new QRCode(qr, { text: url, width: 200, height: 200 });
+  }
+  document.getElementById("pay").showPopover();
+}
+</script>
+
+<script>
+// Fade in the second video when the About section is on screen
+const about = document.getElementById("about");
+const aboutVideo = about.querySelector(".about-video");
+new IntersectionObserver(([entry]) => {
+  const on = entry.isIntersecting;
+  aboutVideo.classList.toggle("show", on);
+  about.classList.toggle("seen", on);
+  if (on) aboutVideo.play().catch(() => {});
+  else aboutVideo.pause();
+}, { threshold: 0.2 }).observe(about);
+</script>
+
+</body>
+</html>
